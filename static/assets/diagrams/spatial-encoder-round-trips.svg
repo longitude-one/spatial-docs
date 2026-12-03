@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="216" viewBox="0 0 360 216" role="img" aria-labelledby="title desc">
+  <title id="title">Encoder and Decoder round trips</title>
+  <desc id="desc">The data round trip decodes POINT (15 20) and encodes the result. assertSame checks exact data equality. The object round trip encodes a point and decodes the data. assertEquals checks that the rebuilt and original point objects are equal by value.</desc>
+  <rect width="360" height="216" rx="8" fill="#F5F8FA"/>
+  <path d="M180 14v188" stroke="#A2B5C1"/>
+
+  <g fill="#E6F2F9" stroke="#2784C2">
+    <rect x="12" y="38" width="156" height="30" rx="5"/>
+    <rect x="192" y="87" width="156" height="30" rx="5"/>
+    <rect x="12" y="136" width="156" height="30" rx="5"/>
+  </g>
+  <g fill="#FFF2E5" stroke="#9D5930">
+    <rect x="192" y="38" width="156" height="30" rx="5"/>
+    <rect x="12" y="87" width="156" height="30" rx="5"/>
+    <rect x="192" y="136" width="156" height="30" rx="5"/>
+  </g>
+  <g fill="none" stroke="#183D55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 71v12m-4-4 4 4 4-4m-4 41v12m-4-4 4 4 4-4"/>
+    <path d="M230 71v12m-4-4 4 4 4-4m-4 41v12m-4-4 4 4 4-4"/>
+  </g>
+  <g fill="#183D55" font-family="system-ui, sans-serif" text-anchor="middle">
+    <g font-size="16" font-weight="700">
+      <text x="90" y="27">Data round trip</text>
+      <text x="270" y="27">Object round trip</text>
+    </g>
+    <g font-size="16">
+      <text x="270" y="58">Original point</text>
+      <text x="90" y="107">Point object</text>
+      <text x="270" y="156">Rebuilt point</text>
+    </g>
+    <g font-size="13" font-weight="600" text-anchor="start">
+      <text x="60" y="82">Decoder</text>
+      <text x="240" y="82">Encoder</text>
+      <text x="60" y="131">Encoder</text>
+      <text x="240" y="131">Decoder</text>
+    </g>
+    <g font-family="monospace" font-size="15">
+      <text x="90" y="58">POINT (15 20)</text>
+      <text x="270" y="107">POINT (15 20)</text>
+      <text x="90" y="156">POINT (15 20)</text>
+    </g>
+    <g font-family="monospace" font-size="15" font-weight="700">
+      <text x="90" y="186">assertSame</text>
+      <text x="270" y="186">assertEquals</text>
+    </g>
+    <g font-size="14">
+      <text x="90" y="204">Exact data match</text>
+      <text x="270" y="204">Equal object values</text>
+    </g>
+  </g>
+</svg>

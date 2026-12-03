@@ -35,6 +35,9 @@ const sidebars = {
 for (const [library, label] of libraryCategories.flatMap(({ libraries }) => libraries)) {
   if (!existsSync(`docs/${library}/index.md`)) continue;
   sidebars[`${library}Overview`] = [`${library}/index`];
+  if (existsSync(`docs/${library}/contributing.md`)) {
+    sidebars[`${library}Overview`].push(`${library}/contributing`);
+  }
   for (const entry of readdirSync(`docs/${library}`, { withFileTypes: true })) {
     if (!entry.isDirectory() || !/^v[1-9][0-9]*$/.test(entry.name)) continue;
     sidebars[`${library}_${entry.name}`] = [{

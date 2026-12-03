@@ -92,6 +92,8 @@ test('Spatial Factories keeps its overview inside a secondary category even with
 });
 
 test('library majors and reference domains have independent native sidebar membership', () => {
+  assert.deepEqual(sidebars['spatial-encoderOverview'], ['spatial-encoder/index', 'spatial-encoder/contributing']);
+  assert.deepEqual(sidebars['spatial-decoderOverview'], ['spatial-decoder/index', 'spatial-decoder/contributing']);
   for (const [name, items] of Object.entries(sidebars)) {
     if (!/_[v][1-9][0-9]*$/.test(name)) continue;
     const [overview, category] = items;

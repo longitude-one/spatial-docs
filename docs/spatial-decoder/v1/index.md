@@ -1,11 +1,12 @@
 ---
 title: Spatial Decoder 1.x
-description: Documentation prepared for the first major release of LongitudeOne Spatial Decoder.
+description: Usage guides for the first major version of LongitudeOne Spatial Decoder.
 sidebar_label: Overview
 pagination_label: Spatial Decoder 1.x
 sidebar_position: 1
 ---
 
-This documentation is being prepared ahead of the first stable Spatial Decoder release.
+Spatial Decoder turns spatial representations into PHP objects from Spatial Types.
 
+- [Decode WKB in PHP](./wkb-decoding.md)
 - [Library roadmap](../index.md)

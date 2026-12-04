@@ -66,15 +66,14 @@ The development site is published at
 LongitudeOne documentation. Every page displays a permanent development banner;
 the Markdown resources and `llms.txt` carry the same notice.
 
-`Publish Development Documentation` runs when a pull request targeting `main`
-is closed, and builds and deploys only when that pull request was merged.
-The workflow uses `pull_request_target` to support merged fork contributions,
-but checks out only the current trusted `main` branch, never a PR head.
-Closing an unmerged PR skips both jobs. Direct pushes and tags do not publish.
+`Publish Development Documentation` runs when a push updates `main`, including
+when a pull request is merged or a commit is pushed directly. Only pushes to
+`main` trigger this workflow.
 
 Builds and deployments are serialized without interrupting an active publication.
 GitHub's `queue: max` retains up to 100 pending runs; additional runs beyond that
-platform limit are canceled. Each run checks out the current `main` when it starts.
+platform limit are canceled. Each run checks out the commit recorded in its push
+event, including when a run starts after a newer push.
 The build runs tests and the complete resource validation before uploading the
 whole validated `public/` directory, including HTML, portable Markdown,
 shared assets, `llms.txt` and `llms-full.txt`. The deployment job requires a successful build and uses
@@ -86,8 +85,7 @@ GitHub Actions after correcting its cause.
 Repository setup: select **Settings → Pages → Source → GitHub Actions** and use
 the `github-pages` environment, restricted to deployments from `main`. Only the
 deployment job receives `pages: write` and `id-token: write`; the build job has
-read-only repository access. The first publication happens after this workflow
-has been merged into `main`; this PR does not publish a preview.
+read-only repository access.
 
 To reproduce the Pages build locally on macOS or Linux:
 

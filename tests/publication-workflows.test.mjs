@@ -5,10 +5,12 @@ import { load } from 'js-yaml';
 
 const workflow = async (name) => load(await readFile(new URL(`../.github/workflows/${name}.yml`, import.meta.url), 'utf8'));
 
-test('development keeps its merged-main trigger and publishes the validated public tree with the configured official URL', async () => {
+test('development builds the pushed main commit and publishes the validated public tree with the configured official URL', async () => {
   const value = await workflow('development-pages');
-  assert.deepEqual(value.on, { pull_request_target: { branches: ['main'], types: ['closed'] } });
-  assert.equal(value.jobs.build.if, 'github.event.pull_request.merged == true');
+  assert.deepEqual(value.on, { push: { branches: ['main'] } });
+  assert.equal(value.jobs.build.if, undefined);
+  const checkout = value.jobs.build.steps.find((step) => step.uses?.startsWith('actions/checkout@'));
+  assert.equal(checkout.with.ref, '${{ github.sha }}');
   assert.equal(value.jobs.build.env.DOCUSAURUS_DEPLOYMENT, 'development');
   assert.equal(value.jobs.build.env.URL_PRODUCTION, 'https://www.longitude-one.fr');
   assert.equal(value.jobs.build.steps.find((step) => step.uses?.startsWith('actions/upload-pages-artifact')).with.path, 'public');

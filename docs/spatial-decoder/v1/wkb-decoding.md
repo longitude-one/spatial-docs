@@ -23,9 +23,15 @@ Hexadecimal text ── hex2bin() ──► Raw WKB bytes
                                    Point object
 ```
 
-Install the documented release with
-`composer require longitude-one/spatial-decoder:1.0.0-RC.0`. Run this script
-from the project directory with PHP 8.4 or later.
+Install Spatial Decoder with PHP 8.4 or later. Require Spatial Types
+explicitly so Composer can select its release candidate in a project with
+the default stable minimum.
+
+```bash
+composer require longitude-one/spatial-decoder:1.0.0-RC.0 'longitude-one/spatial-types:^1.0.0-RC.1'
+```
+
+Save and run this PHP script in the project directory.
 
 ```php
 <?php
@@ -150,12 +156,13 @@ member also remains in its original position in the result.
 
 ## Handle decoding failures
 
-Use the strategy for the format supplied by your source. The raw WKB
-strategy rejects EWKB flag bits. MySQL internal values have a four-byte SRID
-prefix and must use the MySQL strategy.
-Use `EwkbDecoderStrategy` for supported PostGIS EWKB or
-`MySQLDecoderStrategy` for supported MySQL internal binary values. See the
-[format reference](../../concepts/formats.md) for the layouts' boundaries.
+Use `EwkbDecoderStrategy` for supported PostGIS EWKB. The WKB strategy
+rejects EWKB flag bits. Use `MySQLDecoderStrategy` for supported MySQL
+internal binary values, which start with a four-byte SRID prefix.
+See the [format reference](../../concepts/formats.md) for the differences.
+
+The WKB strategy excludes CurvePolygon, MultiCurve, MultiSurface and TIN.
+It also rejects alternative SQL/MM curve identifiers `1000001` and `1000002`.
 
 Malformed or unsupported WKB raises
 `LongitudeOne\SpatialDecoder\Exception\InvalidArgumentException`, which
@@ -164,7 +171,7 @@ exception type instead of matching its message.
 
 | Check | Examples of rejected data |
 | --- | --- |
-| Header and type identifier | Empty input, invalid byte order, unsupported codes such as TIN and alternative curve identifiers `1000001` and `1000002`. |
+| Header and type identifier | Empty input, invalid byte order or unsupported type identifier. |
 | Length and counts | Truncated fields, a count that exceeds the available bytes, or bytes left over after one complete geometry. |
 | Member structure | A LineString inside a MultiPoint, or an XYZ member inside an XY collection. |
 | Coordinate layout | Mixed NaN and non-NaN ordinates, or PolyhedralSurface without Z. |
@@ -193,5 +200,5 @@ requires geometric validity.
 
 ## Migration from wkb-parser
 
-Follow the [wkb-parser migration documentation task](https://github.com/longitude-one/wkb-parser/issues/12)
-for the status of the migration guide.
+See the [wkb-parser migration guide](https://github.com/longitude-one/wkb-parser/blob/main/MIGRATION.md)
+for before-and-after examples, API changes and historical compatibility.

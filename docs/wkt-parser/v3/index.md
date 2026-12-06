@@ -60,5 +60,6 @@ The `Lexer` and `Parser` will throw exceptions implementing interface `Longitude
 
 ## Related documentation
 
+- [Migrate from WKT Parser to Spatial Decoder](https://github.com/longitude-one/wkt-parser/blob/main/MIGRATION.md)
 - [Library roadmap](../index.md)
 - [Spatial formats](../../concepts/formats.md)

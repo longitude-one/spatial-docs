@@ -79,5 +79,6 @@ The `Reader` and `Parser` will throw exceptions implementing interface `Longitud
 
 ## Related documentation
 
+- [Migrate from WKB Parser to Spatial Decoder](https://github.com/longitude-one/wkb-parser/blob/main/MIGRATION.md)
 - [Library roadmap](../index.md)
 - [Spatial formats](../../concepts/formats.md)

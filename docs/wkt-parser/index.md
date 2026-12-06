@@ -3,8 +3,9 @@ title: WKT Parser
 description: Planned evolution of LongitudeOne WKT Parser across major releases.
 ---
 
-This roadmap shows announced support dates and release forecasts for wkt-parser.
+WKT Parser 3.x receives feature updates and non-security bug fixes through December 31, 2026, inclusive.
+From January 1, 2027, only security fixes are planned, through December 31, 2027, inclusive.
 
-After the 1st January 2027, WKT Parser will be deprecated and only receive security support until 31st December 2027.
-The library will be replaced by the [Spatial Decoder](../spatial-decoder/index.md) library and its WKT Decoder strategy,
-which will provide a more comprehensive and robust solution for decoding Well-Known Text (WKT) into PHP spatial objects.
+Use the [WKT Parser migration guide](https://github.com/longitude-one/wkt-parser/blob/main/MIGRATION.md)
+to update your dependencies and replace parser calls. See [Decode WKT and EWKT in PHP](../spatial-decoder/v1/wkt-decoding.md)
+to choose a Spatial Decoder strategy for your input.

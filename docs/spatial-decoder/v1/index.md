@@ -9,4 +9,5 @@ sidebar_position: 1
 Spatial Decoder turns spatial representations into PHP objects from Spatial Types.
 
 - [Decode WKB in PHP](./wkb-decoding.md)
+- [Decode WKT and EWKT in PHP](./wkt-decoding.md)
 - [Library roadmap](../index.md)

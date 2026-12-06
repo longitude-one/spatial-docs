@@ -3,8 +3,9 @@ title: WKB Parser
 description: Planned evolution of LongitudeOne WKB Parser across major releases.
 ---
 
-This roadmap shows announced support dates and release forecasts for wkb-parser.
+WKB Parser 3.x receives feature updates and non-security bug fixes through December 31, 2026, inclusive.
+From January 1, 2027, only security fixes are planned, through December 31, 2027, inclusive.
 
-After the 1st January 2027, WKB Parser will be deprecated and only receive security support until 31st December 2027.
-Use the [Spatial Decoder WKB strategy](../spatial-decoder/v1/wkb-decoding.md)
-to decode Well-Known Binary (WKB) into PHP spatial objects.
+Use the [WKB Parser migration guide](https://github.com/longitude-one/wkb-parser/blob/main/MIGRATION.md)
+to update your dependencies and replace parser calls. See [Decode WKB in PHP](../spatial-decoder/v1/wkb-decoding.md)
+to use the Spatial Decoder WKB strategy.

@@ -14,14 +14,15 @@ the selected strategy. Conversion does not perform any reprojection.
 
 This table describes the capabilities of the repository's current implementation.
 
-| Class.                | Output                          | SRID in output    | Dimensions written | Usage                                                            |
-| --------------------- | ------------------------------- | ----------------- | ------------------ | ---------------------------------------------------------------- |
-| `GeoJsonStrategy`     | GeoJSON geometry text           | No                | XY, XYZ            | Geometries encoding according to RFC 7946                        |
-| `WktTextStrategy`     | WKT Well Known Text             | No                | XY, XYZ, XYM, XYZM | Display, text exchanges, functions accepting WKT                 |
-| `EwktTextStrategy`    | EWKT Extended Well Known Text.  | Yes, when nonzero | XY, XYZ, XYM, XYZM | Text exchanges that include the spatial reference                |
-| `WkbBinaryStrategy`   | ISO WKB Well Known Binary.      | No                | XY, XYZ, XYM, XYZM | Exchanges with a standard WKB consumer                           |
-| `EwkbBinaryStrategy`  | EWKB Extended Well Known Binary | Yes, when nonzero | XY, XYZ, XYM, XYZM | Exchanges with a consumer of the extended PostGIS format         |
-| `MySQLBinaryStrategy` | Internal MySQL binary format    | Yes, as a prefix  | XY                 | Integrations expecting spatial values in MySQL's internal format |
+| Class.                   | Output                          | SRID in output    | Dimensions written | Usage                                                            |
+| ------------------------ | ------------------------------- | ----------------- | ------------------ | ---------------------------------------------------------------- |
+| `GeoJsonStrategy`        | GeoJSON geometry text           | No                | XY, XYZ            | Geometries encoding according to RFC 7946                        |
+| `WktTextStrategy`        | WKT Well Known Text             | No                | XY, XYZ, XYM, XYZM | Display, text exchanges, functions accepting WKT                 |
+| `EwktTextStrategy`       | EWKT Extended Well Known Text.  | Yes, when nonzero | XY, XYZ, XYM, XYZM | Text exchanges that include the spatial reference                |
+| `WkbBinaryStrategy`      | ISO WKB Well Known Binary.      | No                | XY, XYZ, XYM, XYZM | Exchanges with a standard WKB consumer                           |
+| `EwkbBinaryStrategy`     | EWKB Extended Well Known Binary | Yes, when nonzero | XY, XYZ, XYM, XYZM | Exchanges with a consumer of the extended PostGIS format         |
+| `MySQLBinaryStrategy`    | Internal MySQL binary format    | Yes, as a prefix  | XY                 | Integrations expecting spatial values in MySQL's internal format |
+| `MariaDbEncoderStrategy` | Internal MariaDB binary format  | Yes, as a prefix  | XY                 | Raw MariaDB spatial columns (from Encoder `1.0.0-RC.2`)          |
 
 The binary and WKT/EWKT strategies support `Point`, `LineString`, `Polygon`,
 `MultiPoint`, `MultiLineString`, `MultiPolygon`, and geometry collections.
@@ -213,6 +214,17 @@ dimensions. Empty points, lines, polygons, and multi-geometries throw
 `GeographyCollection`) may be empty. These checks also apply to nested members.
 
 Reference: [MySQL 8.4 spatial formats and internal storage](https://dev.mysql.com/doc/refman/8.4/en/gis-data-formats.html).
+
+## Internal MariaDB format
+
+Use `MariaDbEncoderStrategy` from Spatial Encoder `1.0.0-RC.2` to write the internal bytes of a MariaDB spatial column.
+It puts the four-byte little-endian spatial reference identifier (SRID) before little-endian WKB.
+
+The strategy writes XY points, lines, polygons, their multi-geometries, and geometry collections. Only geometry collections may be empty.
+Use an SRID that fits in an unsigned 32-bit integer. The prefix preserves zero and the strategy leaves X and Y in their original order.
+
+Follow the [MariaDB 11.8 round-trip example](../../spatial-decoder/v1/mariadb-round-trip.md) to encode a point, store the bytes, and read the raw column with
+`MariaDbDecoderStrategy` from Spatial Decoder `1.0.0-RC.1`.
 
 ## Current Limitations and Test Examples
 

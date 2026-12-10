@@ -31,8 +31,46 @@ reproduces the tested revisions. [Run `composer test-local`](https://github.com/
 
 ## Publish Decoder
 
-![Prepare the release commit, pass the mandatory integration gate on that commit, verify the generated tag points to the tested commit, then push the commit and its tag.](../assets/diagrams/spatial-encoder-release-gate.svg)
+![Prepare a release commit, pass the integration gate and verify the tag, land the exact commit on main, then publish the tag and release.](../assets/diagrams/spatial-encoder-release-gate.svg)
 
-The gate tests the exact Decoder candidate with Encoder's latest published v1, including prereleases. If the run fails, is interrupted or has no result,
-resolve the cause and rerun before tagging. Revalidate any new candidate commit.
-[Follow Decoder's release procedure](https://github.com/longitude-one/spatial-decoder/blob/main/CONTRIBUTING.md#before-committing).
+Install Git, Node.js, `commit-and-tag-version`, PHP 8.4 or newer with `pdo_mysql`, Composer, and Docker with Buildx. You need network access and release permissions.
+
+1. **Prepare the candidate.** In a clean checkout based on current `main`, set `version` to the intended release version. Preview the changes, then prepare the commit.
+   [Release commands](https://github.com/longitude-one/spatial-decoder/blob/main/CONTRIBUTING.md#before-committing)
+
+   ```bash
+   commit-and-tag-version --config quality/commit-and-tag-version/.versionrc.cjs --release-as "$version" --skip.tag --dry-run
+   commit-and-tag-version --config quality/commit-and-tag-version/.versionrc.cjs --release-as "$version" --skip.tag
+   candidate_repository="$PWD"
+   candidate_sha=$(git rev-parse HEAD)
+   ```
+
+2. **Check the candidate.** To test without tagging or publishing, run the command below from a checkout of the integration suite's current `main`. Set `report_file` to an
+   absolute path for the JSON report. The integration gate tests the exact local commit with Encoder's highest published v1 version on Packagist, including prereleases.
+   [Integration campaign guide](https://github.com/longitude-one/spatial-integration-tests/blob/main/docs/integration-campaigns.md#release-candidates)
+
+   ```bash
+   php campaigns/release.php "$candidate_repository" "$candidate_sha" "$version" "$report_file"
+   ```
+
+3. **Create and verify the tag.** Back in the unchanged library checkout, run `node quality/commit-and-tag-version/tag-release.cjs`. It reruns the gate and creates an
+   annotated local tag only after success. Open the JSON report under `build/release/`. Check for `success`, the candidate version and SHA, and the versions and SHAs
+   Composer resolved for both libraries. Check that `git rev-parse "refs/tags/$version^{commit}"` prints `$candidate_sha`. Stop if the run fails, is interrupted, or
+   has no successful report. Revalidate any new candidate commit.
+
+4. **Land the candidate and publish.** On protected `main`, open a release preparation PR, wait for required CI and independent review, then use a merge commit to
+   preserve the tested SHA. Fetch `origin/main` and check that `git merge-base --is-ancestor "$candidate_sha" origin/main` succeeds. Push only the release tag with
+   `git push origin "refs/tags/$version"`, then publish a GitHub release for that tag. Mark release candidates as prereleases.
+
+### When both libraries change together
+
+The MariaDB rollout started with Encoder. Either library can go first if its candidate passes with the other library's currently published version.
+
+1. On the [integration PR branch](https://github.com/longitude-one/spatial-integration-tests/pull/14), validate the new tests with both `dev-main` revisions.
+   Keep the PR open so the release gate can still use the existing suite from `main` with the older published counterpart.
+2. Publish [Encoder 1.0.0-RC.2](https://github.com/longitude-one/spatial-encoder/releases/tag/1.0.0-RC.2) first. Wait until
+   [Composer's Packagist metadata](https://repo.packagist.org/p2/longitude-one/spatial-encoder.json) lists that version with the expected `source.reference` SHA.
+3. Validate and publish [Decoder 1.0.0-RC.1](https://github.com/longitude-one/spatial-decoder/releases/tag/1.0.0-RC.1). Check that its report used the newly published Encoder.
+4. Once both releases appear on Packagist, merge the integration PR. On its GitHub **Actions → Integration campaigns** page, run `weekly` on `main` with
+   **Run tests even when inputs match the last success** enabled. Verify success and both published versions and SHAs in the `campaign-weekly` report.
+   [Completed MariaDB weekly run](https://github.com/longitude-one/spatial-integration-tests/actions/runs/48403357916)

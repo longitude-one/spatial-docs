@@ -18,7 +18,9 @@ composer require longitude-one/spatial-encoder:1.0.0-RC.0
 
 ## Usage
 
-See [serialization strategies](./strategies.md) for all six strategies, examples, format capabilities and limitations.
+The [strategy reference](./strategies.md) lists supported formats, examples and limitations.
+
+For MariaDB support from Encoder `1.0.0-RC.2`, see [the MariaDB strategy](./strategies.md#internal-mariadb-format).
 
 ## Related documentation
 

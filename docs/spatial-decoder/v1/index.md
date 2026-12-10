@@ -10,4 +10,5 @@ Spatial Decoder turns spatial representations into PHP objects from Spatial Type
 
 - [Decode WKB in PHP](./wkb-decoding.md)
 - [Decode WKT and EWKT in PHP](./wkt-decoding.md)
+- [Round-trip a MariaDB geometry in PHP](./mariadb-round-trip.md)
 - [Library roadmap](../index.md)

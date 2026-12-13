@@ -36,6 +36,37 @@ assert(GeometryTypeEnum::POLYGON === $type->componentType());
 assert(TopologicalDimensionEnum::SURFACE === $type->topologicalDimension());
 ```
 
+## WKB base codes
+
+Since 1.4.0, `wkbCode()` returns a canonical WKB geometry base code, and
+`tryFromWkbCode()` resolves an exact base code to a geometry type.
+
+| Code | Geometry type | Code | Geometry type |
+| ---: | --- | ---: | --- |
+| `1` | `POINT` | `2` | `LINESTRING` |
+| `3` | `POLYGON` | `4` | `MULTIPOINT` |
+| `5` | `MULTILINESTRING` | `6` | `MULTIPOLYGON` |
+| `7` | `GEOMETRYCOLLECTION` | `8` | `CIRCULARSTRING` |
+| `9` | `COMPOUNDCURVE` | `10` | `CURVEPOLYGON` |
+| `11` | `MULTICURVE` | `12` | `MULTISURFACE` |
+| `15` | `POLYHEDRALSURFACE` | `16` | `TIN` |
+| `17` | `TRIANGLE` | | |
+
+```php
+use LongitudeOne\Core\Enum\CoordinateDimensionEnum;
+use LongitudeOne\Core\Enum\GeometryTypeEnum;
+
+assert(1 === GeometryTypeEnum::POINT->wkbCode());
+assert(GeometryTypeEnum::POINT === GeometryTypeEnum::tryFromWkbCode(1));
+assert(3001 === GeometryTypeEnum::POINT->wkbCode() + CoordinateDimensionEnum::XYZM->wkbCode());
+assert(null === GeometryTypeEnum::tryFromWkbCode(3001));
+```
+
+`wkbCode()` returns `null` for types without a defined base code. The reverse
+lookup also returns `null` for reserved codes, legacy aliases, complete
+dimensioned identifiers and EWKB flags. These mappings do not imply that a
+decoder or encoder supports every listed geometry type.
+
 ## Classification is separate from implementation
 
 | Question | Owning capability |

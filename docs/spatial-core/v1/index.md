@@ -14,7 +14,7 @@ axis conventions, and exceptions for values outside their valid range.
 ## Installation
 
 ```bash
-composer require longitude-one/spatial-core:1.3.0
+composer require longitude-one/spatial-core:1.4.0
 ```
 
 ## Support policy
@@ -101,6 +101,27 @@ assert($layout->hasZ());
 assert(4 === $layout->coordinateDimension());
 assert('ZM' === $layout->wktModifier());
 ```
+
+Since 1.4.0, `wkbCode()` returns the SQL/MM WKB dimension offset, and
+`tryFromWkbCode()` resolves an exact offset back to a layout:
+
+| Layout | WKB offset |
+| --- | ---: |
+| `XY` | `0` |
+| `XYZ` | `1000` |
+| `XYM` | `2000` |
+| `XYZM` | `3000` |
+
+```php
+use LongitudeOne\Core\Enum\CoordinateDimensionEnum;
+
+assert(3000 === CoordinateDimensionEnum::XYZM->wkbCode());
+assert(CoordinateDimensionEnum::XYZM === CoordinateDimensionEnum::tryFromWkbCode(3000));
+assert(null === CoordinateDimensionEnum::tryFromWkbCode(3001));
+```
+
+These are additive WKB offsets, not EWKB bit flags. A complete geometry type
+identifier such as `3001` is not a dimension offset.
 
 ### `UnitTypeEnum`
 

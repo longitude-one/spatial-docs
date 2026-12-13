@@ -19,7 +19,7 @@ composer require longitude-one/spatial-core:2.0.0
 
 ## Support policy
 
-This package supports PHP 8.3 and later. Its public API includes the enums documented below,
+This package supports PHP 8.4 and later. Its public API includes the enums documented below,
 `DiagnosticValueFormatter`, `ExceptionInterface`, and `RangeException`.
 
 ## Geographic axes
@@ -245,10 +245,10 @@ composer test
 Generate the coverage reports:
 
 ```bash
-composer test-coverage
+composer coverage
 ```
 
-The coverage outputs are written to `.phpunit.cache/code-coverage/`, including `clover.xml` and an HTML report at `html/index.html`.
+The coverage outputs are written to `build/coverage/`, including `clover.xml` and an HTML report at `html/index.html`.
 
 ## Related documentation
 

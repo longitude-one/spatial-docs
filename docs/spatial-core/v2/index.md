@@ -242,6 +242,9 @@ final class InvalidValueException extends \InvalidArgumentException implements E
 
 ## Development
 
+Use PHP 8.4.1 or later in the PHP 8 series and enable `dom` and `mbstring` when working on the library.
+PHPUnit sets the PHP 8.4.1 minimum for development. Applications can use the library on PHP 8.4.0.
+
 From a source checkout of [release 2.0.0](https://github.com/longitude-one/spatial-core/tree/2.0.0), install development dependencies with `composer install`. Then run the test suite:
 
 ```bash

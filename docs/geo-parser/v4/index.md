@@ -156,7 +156,7 @@ including their type, without passing through the lexer or geographic range vali
 
 ## Exceptions
 
-Untrusted values in exception messages are formatted by spatial-core's `DiagnosticValueFormatter`:
+Untrusted values in exception messages are formatted by ⚛️ Spatial Core’s `DiagnosticValueFormatter`:
 control characters and invalid UTF-8 bytes are escaped, and each value is limited to 2,048 characters.
 
 Library exceptions thrown by the `Lexer` and `Parser` implement the
@@ -191,7 +191,7 @@ PHP versions marked as “tested”, along with every listed Doctrine Lexer vers
 
 ### Support Policy
 
-The non-breaking-change guarantee applies only to the `Lexer` and `Parser` classes. `AxisEnum` is provided by the `longitude-one/spatial-core` dependency.
+The non-breaking-change guarantee applies only to the `Lexer` and `Parser` classes. `AxisEnum` is provided by the ⚛️ Spatial Core dependency (`longitude-one/spatial-core`).
 All other classes are internal implementation details and may change or be removed in any release.
 
 Only the latest major version receives feature and bug fixes. Non-security issues will not be addressed during the security-fixes period.

@@ -60,19 +60,27 @@ export default function MegaMenu({ label, overview, overviewLabel, categories, m
             <section key={category.label} className="library-menu__category" aria-label={category.label}>
               <h2>{category.label}</h2>
               <ul>
-                {category.items.map((item) => (
-                  <li key={item.label}>
-                    {item.to ? (
-                      <CanonicalLink to={item.to} onClick={closeOnNavigation}>
-                        {item.label}{item.note && <span className="library-menu__note">{item.note}</span>}
-                      </CanonicalLink>
-                    ) : (
-                      <span aria-disabled="true" className="library-menu__unavailable">
-                        {item.label}<span className="library-menu__note">{item.note}</span>
-                      </span>
-                    )}
-                  </li>
-                ))}
+                {category.items.map((item) => {
+                  const itemLabel = (
+                    <>
+                      {item.emoji && <span aria-hidden="true">{item.emoji}{' '}</span>}
+                      {item.label}
+                    </>
+                  );
+                  return (
+                    <li key={item.label}>
+                      {item.to ? (
+                        <CanonicalLink to={item.to} onClick={closeOnNavigation}>
+                          {itemLabel}{item.note && <span className="library-menu__note">{item.note}</span>}
+                        </CanonicalLink>
+                      ) : (
+                        <span aria-disabled="true" className="library-menu__unavailable">
+                          {itemLabel}<span className="library-menu__note">{item.note}</span>
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ))}

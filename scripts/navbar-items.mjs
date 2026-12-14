@@ -4,7 +4,7 @@ import path from 'node:path';
 export const libraryCategories = [
   { label: 'Doctrine Integration', libraries: [['doctrine-spatial', 'Doctrine Spatial']] },
   { label: 'Geometry Model', libraries: [
-    ['spatial-types', 'Spatial Types'], ['spatial-core', 'Spatial Core'], ['spatial-validator', 'Spatial Validator'],
+    ['spatial-types', 'Spatial Types'], ['spatial-core', 'Spatial Core', '⚛️'], ['spatial-validator', 'Spatial Validator'],
   ] },
   { label: 'Data Conversion', libraries: [
     ['spatial-encoder', 'Spatial Encoder'], ['spatial-decoder', 'Spatial Decoder'], ['spatial-transformer', 'Spatial Transformer'],
@@ -17,16 +17,17 @@ export const libraryCategories = [
 export function createLibraryCategories(libraries, docsDirectory) {
   return libraryCategories.map(({ label, libraries: entries }) => ({
     label,
-    items: entries.map(([name, title]) => {
+    items: entries.map(([name, title, emoji]) => {
+      const item = emoji ? { label: title, emoji } : { label: title };
       if (existsSync(path.join(docsDirectory, name, 'index.md'))) {
-        return { label: title, to: `/${name}/index.html` };
+        return { ...item, to: `/${name}/index.html` };
       }
       const current = Object.entries(libraries[name]?.versions ?? {}).find(([, status]) => status === 'Current')?.[0];
       const currentSource = current && `${name}/${current}/index.md`;
       if (currentSource && existsSync(path.join(docsDirectory, currentSource))) {
-        return { label: title, to: `/${currentSource.replace(/\.md$/, '.html')}` };
+        return { ...item, to: `/${currentSource.replace(/\.md$/, '.html')}` };
       }
-      return { label: title, note: 'Documentation unavailable' };
+      return { ...item, note: 'Documentation unavailable' };
     }),
   }));
 }
@@ -36,7 +37,7 @@ export function createNavbarItems(libraries, docsDirectory) {
     { type: 'custom-canonical', label: 'Overview', to: '/index.html', position: 'left' },
     {
       type: 'custom-megaMenu', label: 'Libraries', position: 'left',
-      overview: '/index.html#browse-the-documentation',
+      overview: '/index.html#library-ecosystem',
       overviewLabel: 'All libraries',
       categories: createLibraryCategories(libraries, docsDirectory),
     },

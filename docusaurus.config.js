@@ -9,6 +9,7 @@ import path from 'node:path';
 import { createNavbarItems, libraryCategories } from './scripts/navbar-items.mjs';
 import remarkLibraryLandingPages from './scripts/library-landing-pages.mjs';
 import remarkSharedAssets from './scripts/remark-shared-assets.mjs';
+import remarkEcosystemDiagram from './scripts/remark-ecosystem-diagram.mjs';
 import localSearch from './scripts/local-search.mjs';
 import remarkRoadmapSupport from './scripts/roadmap-publication.mjs';
 
@@ -67,6 +68,7 @@ const config = {
         docs: {
           routeBasePath: '/',
           beforeDefaultRemarkPlugins: [
+            remarkEcosystemDiagram,
             [remarkRoadmapSupport, { roadmaps, docsDirectory: path.join(rootDirectory, 'docs') }],
             [remarkSharedAssets, { docsDirectory: path.join(rootDirectory, 'docs'), baseUrl }],
             [remarkLibraryLandingPages, { libraries, docsDirectory: path.join(rootDirectory, 'docs') }],

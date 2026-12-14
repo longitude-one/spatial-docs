@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="170" viewBox="0 0 520 170" role="img" aria-labelledby="title description">
+  <title id="title">One point with an XYZM position</title>
+  <desc id="description">A single point has topological dimension zero. Its position has four ordinates: X 10, Y 20, Z 5 and measure M 12.</desc>
+  <rect width="520" height="170" rx="12" fill="#F5F8FA"/>
+  <g fill="#183D55" font-family="system-ui, sans-serif">
+    <text x="88" y="34" text-anchor="middle" font-size="17" font-weight="700">Geometry</text>
+    <circle cx="88" cy="82" r="8" fill="#2784C2" stroke="#183D55" stroke-width="2"/>
+    <text x="88" y="127" text-anchor="middle" font-size="15">One point</text>
+    <text x="88" y="149" text-anchor="middle" font-size="14">Topology: 0</text>
+    <path d="M170 25v120" stroke="#7591A2"/>
+    <text x="192" y="34" font-size="17" font-weight="700">XYZM position</text>
+    <g fill="#FFFFFF" stroke="#183D55">
+      <rect x="192" y="51" width="70" height="61" rx="6"/>
+      <rect x="270" y="51" width="70" height="61" rx="6"/>
+      <rect x="348" y="51" width="70" height="61" rx="6"/>
+      <rect x="426" y="51" width="70" height="61" rx="6" fill="#F8E8D8"/>
+    </g>
+    <g text-anchor="middle" font-size="17">
+      <text x="227" y="75" font-weight="700">X</text>
+      <text x="305" y="75" font-weight="700">Y</text>
+      <text x="383" y="75" font-weight="700">Z</text>
+      <text x="461" y="75" font-weight="700">M</text>
+      <text x="227" y="99">10</text>
+      <text x="305" y="99">20</text>
+      <text x="383" y="99">5</text>
+      <text x="461" y="99">12</text>
+    </g>
+    <g text-anchor="middle" font-size="14">
+      <text x="305" y="142">Spatial ordinates</text>
+      <text x="461" y="142">Measure</text>
+    </g>
+  </g>
+</svg>

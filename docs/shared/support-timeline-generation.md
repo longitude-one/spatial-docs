@@ -207,7 +207,7 @@ The integration covers these ten roadmaps:
 | --- | --- |
 | `doctrine-spatial` | Initial releases 5.0.0 and 6.0.0; Composer constraints `^8.1` and `^8.4` at those tags. |
 | `geo-parser` | Initial releases 3.0.0 and 4.0.0; Composer constraints `^8.1` and `^8.3` at those tags. |
-| `spatial-core` | Initial release 1.0.0; Composer constraint `^8.3` at that tag. |
+| ⚛️ `spatial-core` | Initial release 1.0.0; Composer constraint `^8.3` at that tag. |
 | `spatial-types` | No stable release; `^8.4` from the 1.0.0-beta Composer manifest. |
 | `spatial-validator` | No stable release; `^8.4` from its Composer manifest. |
 | `spatial-decoder` | No stable release; `^8.4` from its Composer manifest. |

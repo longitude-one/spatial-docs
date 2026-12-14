@@ -61,11 +61,14 @@ test('global navigation preserves the agreed order and links only to real HTML r
     '/standards/rfc/index.html', '/standards/rfc/rfc-7946.html',
   ]);
   assert.deepEqual(items[1].categories.map(({ label }) => label), ['Doctrine Integration', 'Geometry Model', 'Data Conversion', 'Parsers']);
+  assert.deepEqual(items[1].categories[1].items.filter(({ emoji }) => emoji), [
+    { label: 'Spatial Core', emoji: '⚛️', to: '/spatial-core/index.html' },
+  ]);
   const links = [items[0], ...items.slice(1, 4).flatMap(({ categories }) => categories.flatMap(({ items: links }) => links))]
     .filter(({ to }) => to);
   for (const { to } of links) {
     assert.match(to, /^\/[a-z0-9/-]+\.html$/);
     assert.ok(existsSync(path.join(docs, to.slice(1).replace(/\.html$/, '.md'))), to);
   }
-  assert.equal(items[1].overview, '/index.html#browse-the-documentation');
+  assert.equal(items[1].overview, '/index.html#library-ecosystem');
 });

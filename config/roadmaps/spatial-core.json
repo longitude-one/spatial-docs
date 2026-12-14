@@ -29,7 +29,7 @@
       "activeSupportUntil": "2028-12-31",
       "securitySupportUntil": "2029-12-31",
       "php": "^8.5",
-      "notes": "Release forecast: January 2028; exact date unannounced. Previously listed PHP target: 8.5 and 8.6; Composer constraint unannounced."
+      "notes": "Planning forecast. The PHP constraint is a target for 3.x."
     }
   ]
 }

@@ -63,7 +63,7 @@ Check visible focus, readable labels, menu dismissal, usable touch controls, wra
 
 Developer browser review on 15 October 2026 used local generated artifacts with fictional legal configuration:
 
-- Safari desktop: entry/library navigation, library selector, Older/Next context and search shortcut with keyboard selection to Spatial Core.
+- Safari desktop: entry/library navigation, library selector, Older/Next context and search shortcut with keyboard selection to ⚛️ Spatial Core.
 - Firefox responsive 320 × 480 and 390 × 844: mobile menu, return to global Guides, PostGIS, search results spanning Doctrine versions,
   Older → Current selector and matching Markdown action.
 - Accessibility trees exposed named navigation landmarks, textual library/version labels, breadcrumbs and contextual actions in both layouts.

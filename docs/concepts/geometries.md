@@ -163,7 +163,7 @@ spatial operation or representation is available in a particular implementation.
 LongitudeOne's release-scoped [SQL/MM support record](../standards/iso/iso-iec-13249-3.md#longitudeone-support)
 and [Simple Features support record](../standards/ogc/ogc-06-103r4.md#longitudeone-support)
 identify evidenced capabilities and limitations. The
-[Spatial Core geometry guide](../spatial-core/v1/geometry/index.md) explains
+⚛️ Spatial Core’s [1.x](../spatial-core/v1/geometry/index.md) and [2.x](../spatial-core/v2/geometry/index.md) guides explain
 library primitives. Class availability is not complete normative conformance.
 
 Database behavior belongs in platform-specific references when available; it

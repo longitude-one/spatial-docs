@@ -1,28 +1,45 @@
 ---
 title: Geometry type capabilities
 description: Spatial Core GeometryTypeEnum classification, instantiability, component types and the boundary with concrete classes and serialization.
+sidebar_label: Check geometry type support
+sidebar_position: 2
 ---
 
-Spatial Core classifies geometry types for other LongitudeOne libraries.
+⚛️ Spatial Core classifies geometry types for other LongitudeOne libraries.
 A recognized enum case, an instantiable model type, a concrete PHP class and
 a representation supported by a decoder are separate capabilities.
+
+## Classification is separate from implementation
+
+| Question | Owning capability |
+| --- | --- |
+| Which geometry types can callers identify? | `GeometryTypeEnum` cases |
+| Is the model type instantiable? | `GeometryTypeEnum::isInstantiable()` |
+| Is a concrete spatial value implemented? | [Spatial Types 1.x implementation status](../../../spatial-types/v1/instantiable-spatial-types.md#geometrytypeenum-implementation-status) |
+| Can a representation be read or written? | The selected [decoder](../../../spatial-decoder/index.md) or [encoder](../../../spatial-encoder/index.md) strategy |
+
+Consider `MULTICURVE`. ⚛️ Spatial Core recognizes this type in every 1.x release.
+From 1.2.0, `GeometryTypeEnum::MULTICURVE->isInstantiable()` returns `true`. The Spatial Types 1.x catalogue lists MultiCurve among the types without a concrete PHP implementation.
+To decide whether you can read or write one in WKT, check the WKT strategy of the decoder or encoder you use.
 
 ## GeometryTypeEnum
 
 `GeometryTypeEnum` identifies geometry types and exposes their homogeneous component and topological
 dimension. Its `isInstantiable()` method returns `false` for `GEOMETRY`, `CURVE`, `SOLID`, and `SURFACE`,
-and `true` for every other case, including `MULTICURVE` and `MULTISURFACE`.
+and `true` for every other case, including `MULTICURVE` and `MULTISURFACE`. `isInstantiable()` is available since 1.2.0.
 
-The additional types `BREPSOLID`, `CIRCLE`, `CLOTHOID`, `COMPOUNDSURFACE`, `ELLIPTICALCURVE`,
-`GEODESICSTRING`, `NURBSCURVE`, and `SPIRALCURVE` are instantiable. `BREPSOLID` has volume dimension,
-`COMPOUNDSURFACE` has surface dimension, and the remaining types have curve dimension. None is a
-multi-geometry or a geometry collection. `CIRCLE` and `GEODESICSTRING` have `POINT` components.
-The other additions have no single concrete component type exposed by this enum: compound surfaces
-and solid shells can use different surface subtypes, while NURBS curves use weighted control points
-and knots, and the other curves use constructive parameters.
+The enum includes eight types added in 1.3.0 drawn from ISO/IEC DIS 13249-3, fifth-edition ballot text N2593 (2015-01-25),
+clauses 4.2.7–4.2.12, 4.2.20, 4.2.22, 7.4.1–7.9.1, 8.7.1, and 9.2.1. These are the classifications returned by the enum.
 
-These additions follow ISO/IEC DIS 13249-3, fifth-edition ballot text N2593 dated 2015-01-25,
-clauses 4.2.7–4.2.12, 4.2.20, 4.2.22, 7.4.1–7.9.1, 8.7.1, and 9.2.1. Enum membership does not imply concrete geometry classes or support for encoding or decoding these types.
+| Geometry type | Topological dimension | `componentType()` |
+| --- | --- | --- |
+| `BREPSOLID` | `VOLUME` | `null` |
+| `COMPOUNDSURFACE` | `SURFACE` | `null` |
+| `CIRCLE`, `GEODESICSTRING` | `CURVE` | `POINT` |
+| `CLOTHOID`, `ELLIPTICALCURVE`, `NURBSCURVE`, `SPIRALCURVE` | `CURVE` | `null` |
+
+All eight return `true` from `isInstantiable()` and `false` from both `isMulti()` and `isCollection()`.
+Use the implementation status of the concrete types and the selected serializer to check which are available to your application.
 
 ```php
 use LongitudeOne\Core\Enum\GeometryTypeEnum;
@@ -40,6 +57,9 @@ assert(TopologicalDimensionEnum::SURFACE === $type->topologicalDimension());
 
 Since 1.4.0, `wkbCode()` returns a canonical WKB geometry base code, and
 `tryFromWkbCode()` resolves an exact base code to a geometry type.
+
+The mapping follows ISO/IEC CD 13249-3:201x(E), clause 5.1.58, Table 15,
+with the Simple Features base codes described in OGC 06-103r4, clause 8.
 
 | Code | Geometry type | Code | Geometry type |
 | ---: | --- | ---: | --- |
@@ -66,20 +86,6 @@ assert(null === GeometryTypeEnum::tryFromWkbCode(3001));
 lookup also returns `null` for reserved codes, legacy aliases, complete
 dimensioned identifiers and EWKB flags. These mappings do not imply that a
 decoder or encoder supports every listed geometry type.
-
-## Classification is separate from implementation
-
-| Question | Owning capability |
-| --- | --- |
-| Which geometry types can callers identify? | `GeometryTypeEnum` cases |
-| Is the model type instantiable? | `GeometryTypeEnum::isInstantiable()` |
-| Is a concrete spatial value implemented? | [Spatial Types implementation status](../../../spatial-types/v1/instantiable-spatial-types.md#geometrytypeenum-implementation-status) |
-| Can a representation be read or written? | The selected decoder or writer strategy |
-
-For example, `GEOMETRY` and `SURFACE` identify non-instantiable model types.
-`MULTICURVE` and `MULTISURFACE` return `true` from this enum's
-`isInstantiable()` method; that result does not promise concrete classes or
-standalone WKT support in another package.
 
 ## Line and ring representations
 

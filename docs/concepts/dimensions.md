@@ -109,8 +109,7 @@ that all operations or representation rules of the two sources are equivalent.
 The release-scoped [Simple Features support record](../standards/ogc/ogc-06-103r4.md#longitudeone-support)
 and [SQL/MM support record](../standards/iso/iso-iec-13249-3.md#longitudeone-support)
 identify verified LongitudeOne capabilities and limitations. The
-[Spatial Core 1.x primitives guide](../spatial-core/v1/geometry/index.md)
-owns the corresponding library usage details. Layout metadata alone does not
+⚛️ Spatial Core’s [1.x](../spatial-core/v1/geometry/index.md) and [2.x](../spatial-core/v2/geometry/index.md) guides cover library usage. Layout metadata alone does not
 establish geometry, serializer or spatial-operation conformance.
 
 Database restrictions and extensions require platform-specific evidence; they

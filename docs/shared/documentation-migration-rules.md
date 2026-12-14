@@ -44,8 +44,8 @@ governs the reference domains and their authoring requirements. Shared content
 must genuinely apply independently to multiple libraries; similar text alone
 does not justify extracting library documentation into a shared domain.
 
-For example, instructions for `spatial-core` APIs remain owned by
-`spatial-core`. A general spatial explanation belongs to Concepts only when
+For example, instructions for ⚛️ Spatial Core APIs remain owned by
+that library. A general spatial explanation belongs to Concepts only when
 it is independent of a particular library's implementation. Library pages
 then link to that reference instead of duplicating its explanation.
 

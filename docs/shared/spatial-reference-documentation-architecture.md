@@ -194,7 +194,7 @@ requirement or support record precisely.
 
 For example, `concepts/crs.md` links to the verified
 [ISO 19111 requirement record](../standards/iso/iso-19111.md#relevant-requirements)
-and the [Spatial Core geometry guide](../spatial-core/v1/geometry/index.md).
+and the [⚛️ Spatial Core geometry guide](../spatial-core/v1/geometry/index.md).
 DBMS behavior can be referenced through sections such as
 [MySQL spatial behavior](../dbms/mysql.md#spatial-behavior). Authors must create or
 verify target pages and sections before publishing links.

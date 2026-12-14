@@ -250,6 +250,64 @@ html[data-theme='dark'] {
   color: var(--ifm-heading-color);
 }
 
+.ecosystem-diagram-frame {
+  margin-block-end: 1.25rem;
+  overflow-x: auto;
+}
+
+.ecosystem-diagram {
+  position: relative;
+  min-width: 37rem;
+}
+
+.ecosystem-diagram > p,
+.ecosystem-diagram > ul,
+.ecosystem-diagram > ul > li {
+  margin: 0;
+  padding: 0;
+}
+
+.ecosystem-diagram img {
+  display: block;
+  width: 100%;
+}
+
+/* Each grid unit matches 35 units in the SVG viewBox (875 × 595). */
+.ecosystem-diagram > ul {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(17, minmax(0, 1fr)) / repeat(25, minmax(0, 1fr));
+  list-style: none;
+  pointer-events: none;
+}
+
+.ecosystem-diagram > ul > li:nth-child(1) { grid-area: 3 / 2 / 5 / 25; }
+.ecosystem-diagram > ul > li:nth-child(2) { grid-area: 7 / 2 / 9 / 7; }
+.ecosystem-diagram > ul > li:nth-child(3) { grid-area: 7 / 8 / 9 / 13; }
+.ecosystem-diagram > ul > li:nth-child(4) { grid-area: 7 / 14 / 9 / 19; }
+.ecosystem-diagram > ul > li:nth-child(5) { grid-area: 7 / 20 / 9 / 25; }
+.ecosystem-diagram > ul > li:nth-child(6) { grid-area: 11 / 2 / 13 / 13; }
+.ecosystem-diagram > ul > li:nth-child(7) { grid-area: 11 / 14 / 13 / 25; }
+.ecosystem-diagram > ul > li:nth-child(8) { grid-area: 15 / 2 / 17 / 9; }
+.ecosystem-diagram > ul > li:nth-child(9) { grid-area: 15 / 10 / 17 / 17; }
+.ecosystem-diagram > ul > li:nth-child(10) { grid-area: 15 / 18 / 17 / 25; }
+
+.ecosystem-diagram > ul a {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.4rem;
+  text-indent: -9999px;
+  pointer-events: auto;
+}
+
+.ecosystem-diagram > ul a:hover,
+.ecosystem-diagram > ul a:focus-visible {
+  outline: 3px solid #183d55;
+  outline-offset: -3px;
+}
+
 .markdown .roadmap-timeline {
   overflow-x: auto;
 }

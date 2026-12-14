@@ -107,8 +107,8 @@ identifies LongitudeOne's assessed reference metadata, axis-validation and
 coordinate-operation limitations. The
 [SQL/MM support record](../standards/iso/iso-iec-13249-3.md#longitudeone-support)
 separately records transformation support. The
-[Spatial Core 1.x guide](../spatial-core/v1/geometry/index.md) owns library
-primitive usage. Identifier storage is not complete CRS conformance.
+[⚛️ Spatial Core 1.x](../spatial-core/v1/index.md#coordinatereferencesystemkindenum) and
+[⚛️ Spatial Core 2.x](../spatial-core/v2/index.md#coordinatereferencesystemkindenum) guides explain library usage. Identifier storage is not complete CRS conformance.
 
 No DBMS behavior is assessed here. Platform-specific catalogue mappings, axis
 conventions and SRID restrictions belong in database references. Reference

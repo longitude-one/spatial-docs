@@ -1,17 +1,17 @@
 ---
-title: WKB Parser 3.x
+title: 🔢 WKB Parser 3.x
 description: Maintain legacy WKB parsing, understand array results and limitations, and prepare migration to Spatial Decoder.
 sidebar_label: Overview
-pagination_label: WKB Parser 3.x
+pagination_label: 🔢 WKB Parser 3.x
 sidebar_position: 1
 ---
 
 > **Legacy package — security fixes only from January 1 through December 31, 2027.**
-> Use Spatial Decoder for new development. **Doctrine Spatial 7 does not use WKB Parser.**
+> Use Spatial Decoder for new development. **Doctrine Spatial 7 does not use 🔢 WKB Parser.**
 > See the [support schedule](../index.md) for maintenance dates and migration choices.
 
 WKB (Well-Known Binary) represents a geometry as bytes, for example a point with two coordinates.
-WKB Parser reads those bytes into a PHP array. It does not create Spatial Types objects, write WKB,
+🔢 WKB Parser reads those bytes into a PHP array. It does not create Spatial Types objects, write WKB,
 transform coordinates or establish that a geometry is geometrically valid.
 
 This guide describes released versions **3.0.0 and 3.0.1**, using 3.0.1 for the examples.
@@ -159,7 +159,7 @@ Version 3.0.1 adjusts empty-input loading compared with 3.0.0; neither accepts a
 Start with [Decode WKB in PHP](../../spatial-decoder/v1/wkb-decoding.md), including its installation requirements.
 Spatial Decoder requires PHP 8.4 or later. Migration changes your application's data model as well as its dependency:
 
-| WKB Parser | Spatial Decoder WKB strategy |
+| 🔢 WKB Parser | Spatial Decoder WKB strategy |
 | --- | --- |
 | `Parser::parse()` | `Decoder::decode()` |
 | PHP array | Spatial Types geometry object |

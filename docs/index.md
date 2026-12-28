@@ -22,7 +22,7 @@ The diagram groups libraries by responsibility. Select a library to open its doc
 - [⚛️ Spatial Core](spatial-core/index.md)
 - [🧩 Geo Parser](geo-parser/index.md)
 - [🔤 WKT Parser](wkt-parser/index.md)
-- [WKB Parser](wkb-parser/index.md)
+- [🔢 WKB Parser](wkb-parser/index.md)
 
 ## Reference documentation
 

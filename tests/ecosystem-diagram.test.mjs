@@ -30,6 +30,7 @@ test('the homepage SVG has one aligned link per library, in reading order', asyn
   ]);
   assert.match(svg, />🧩 Geo Parser<\/text>/);
   assert.match(svg, />🔤 WKT Parser<\/text>/);
+  assert.match(svg, />🔢 WKB Parser<\/text>/);
   let lastLabel = -1;
   for (const { children } of list.children) {
     const label = children[0].children[0].children[0].value.replace('⚛️ ', '⚛ ');

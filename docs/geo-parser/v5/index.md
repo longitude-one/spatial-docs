@@ -1,11 +1,11 @@
 ---
-title: Geo Parser 5.x
-description: Installation, usage, return values and exceptions for LongitudeOne Geo Parser 5.x.
+title: 🧩 Geo Parser 5.x
+description: Installation, usage, return values and exceptions for LongitudeOne 🧩 Geo Parser 5.x.
 sidebar_label: Overview
-pagination_label: Geo Parser 5.x
+pagination_label: 🧩 Geo Parser 5.x
 sidebar_position: 1
 ---
-Geo Parser converts a coordinate typed by a person, such as `40:26:46 N`, into decimal degrees.
+🧩 Geo Parser converts a coordinate typed by a person, such as `40:26:46 N`, into decimal degrees.
 This guide describes **5.0.0**. Use it when your application depends on version 5.
 It does not read WKT, WKB or GeoJSON, create Spatial Types geometries, assign an SRID, or transform a coordinate reference system.
 

@@ -9,7 +9,6 @@ Lexer and parser library for 2D, 3D, and 4D WKT/EWKT spatial object strings.
 
 > **Note**
 > This package is the continuation of the now abandoned [creof/wkt-parser](https://github.com/creof/wkt-parser) package.
-
 > **Legacy package**
 >
 > Use this package only when maintaining an existing application. It is not used

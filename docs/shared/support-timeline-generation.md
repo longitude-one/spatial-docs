@@ -214,7 +214,7 @@ The integration covers these ten roadmaps:
 | `spatial-encoder` | No stable release; `^8.4` from its Composer manifest. |
 | `spatial-transformer` | No stable release or announced Composer constraint. |
 | `wkb-parser` | Initial releases 2.0.0 and 3.0.0; Composer constraint `^8.1` at both tags. |
-| `wkt-parser` | Initial releases 2.0.0 and 3.0.0; Composer constraint `^8.1` at both tags. |
+| 🔤 `wkt-parser` | Initial releases 2.0.0 and 3.0.0; Composer constraint `^8.1` at both tags. |
 
 The migration retains previously documented support ends and approximate forecasts; it does not establish a new support policy.
 Actual release dates use the respective GitHub release publication dates, correcting inaccurate dates in the old tables.

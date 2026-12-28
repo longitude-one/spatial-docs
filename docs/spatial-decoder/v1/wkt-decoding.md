@@ -61,9 +61,9 @@ echo json_encode($ewktPoint->toArray()), PHP_EOL; // [1,-2]
 echo $ewktPoint->getSrid(), PHP_EOL;              // 4326
 ```
 
-## Migrate from WKT Parser
+## Migrate from 🔤 WKT Parser
 
-The [WKT Parser migration guide](https://github.com/longitude-one/wkt-parser/blob/main/MIGRATION.md)
+The [🔤 WKT Parser migration guide](https://github.com/longitude-one/wkt-parser/blob/main/MIGRATION.md)
 shows how to replace parser calls, read spatial objects in place of result
 arrays, and update error handling. It also lists legacy syntax to check before
 switching strategies.

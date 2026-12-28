@@ -30,16 +30,6 @@
       "securitySupportUntil": "2028-12-31",
       "php": "^8.4",
       "notes": null
-    },
-    {
-      "version": "6.x",
-      "status": "planned",
-      "plannedReleaseDate": "2028-01-01",
-      "releaseDate": null,
-      "activeSupportUntil": "2028-12-31",
-      "securitySupportUntil": "2029-12-31",
-      "php": "^8.5",
-      "notes": null
     }
   ]
 }

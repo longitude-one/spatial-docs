@@ -53,7 +53,7 @@ Version 7 is planned as an intermediate release between versions 6 and 8, with t
 
 - Support for Z (elevation) and M (measure) dimensions
 - SRID support for MySQL and SQL Server
-- A new library ecosystem, including doctrine-spatial-types, geo-parser version 4, and new writers
+- A new library ecosystem, including doctrine-spatial-types, 🧩 geo-parser version 4, and new writers
 
 The release date will depend on the availability of contributors and on my ability to fund subscriptions to AI development tools.
 Donations of coffee through [Ko-fi](https://ko-fi.com/longitudeone) will go either towards actual coffee or towards AI subscriptions.

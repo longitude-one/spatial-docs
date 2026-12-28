@@ -1,23 +1,40 @@
 ---
-title: Geo Parser 4.x
-description: Installation, usage, return values and exceptions for LongitudeOne Geo Parser 4.x.
+title: 🧩 Geo Parser 4.x
+description: Installation, usage, return values and exceptions for LongitudeOne 🧩 Geo Parser 4.x.
 sidebar_label: Overview
-pagination_label: Geo Parser 4.x
+pagination_label: 🧩 Geo Parser 4.x
 sidebar_position: 1
 ---
-Lexer and parser library for geographic coordinate strings.
+🧩 Geo Parser converts a coordinate typed by a person, such as `40:26:46 N`, into decimal degrees.
+This guide describes **4.1.2**. Use it when your application depends on version 4.
+It does not read WKT, WKB or GeoJSON, create Spatial Types geometries, assign an SRID, or transform a coordinate reference system.
 
 ## Installation
 
 ```bash
-composer require longitude-one/geo-parser:^4.0
+composer require longitude-one/geo-parser:^4.1.2
 ```
 
-Collected 4.1.0 installation example:
+PHP **8.3 or later within PHP 8.x** is required. Composer installs Doctrine Lexer `^3.0`
+and Spatial Core `^1.1` automatically. These are runtime requirements, not development-tool requirements.
 
-```bash
-composer require longitude-one/geo-parser:4.1.0
+## Your first conversion
+
+Save this as `example.php` beside `composer.json`, then run `php example.php`:
+
+```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+use LongitudeOne\GeoParser\Parser;
+
+$value = (new Parser())->parse('40:26:46 N');
+printf("%.6f\n", $value); // 40.446111
 ```
+
+Degrees, minutes and seconds describe one angle: 40 + 26/60 + 46/3600 degrees.
+North and east are positive; south and west are negative.
+The formatted output rounds for display; it does not change the stored value.
 
 ## Usage
 
@@ -75,6 +92,17 @@ assert(AxisEnum::LATITUDE === $point->getSecond()->getAxis());
 
 For example, `(new Parser('40, 79'))->parseAsCoordinates()` returns a `Point` whose two coordinates both have a `null` axis.
 
+## Coordinate order and responsibilities
+
+The parser preserves input order. `40N, 79W` produces `[40, -79]`, while
+`79W, 40N` produces `[-79, 40]`. Neither result is automatically reordered for a database or map API.
+
+![The first input coordinate remains first in the parsed pair.](../../assets/images/geo-parser-coordinate-order.svg)
+
+Without cardinal directions, `40, 79` supplies no axis information. Decide the order in your input form,
+then explicitly map the values to the destination API. A GeoParser `Point` is a pair of parsed coordinates,
+not a Spatial Types geometry. It carries no SRID, altitude (Z), or measure (M).
+
 ## Supported Formats
 
 Both single values and coordinate pairs are supported. The following examples illustrate the supported formats; they
@@ -83,7 +111,7 @@ are not exhaustive.
 A numeric sign may accompany a cardinal direction when both agree: `+40N`, `+75E`, `-40S`, and `-75W`
 are accepted. The direction is applied once (`-75W` returns `-75`); conflicting combinations such as `-40N`
 or `+75W` throw `UnexpectedValueException`. This also applies to DDM/DMS formats and coordinate pairs,
-for both parsing methods. Previously rejected signed cardinal inputs are now accepted when consistent (issue #31).
+for both parsing methods. These examples describe the verified 4.1.2 behavior; do not assume every earlier 4.x patch accepts the same inputs.
 
 1. Simple single-signed values
 
@@ -154,6 +182,25 @@ The parser returns an integer or float for a single value, or an array containin
 String inputs are tokenized and parsed as geographic coordinates. Native integer and float inputs are returned unchanged,
 including their type, without passing through the lexer or geographic range validation.
 
+Calling either parsing method without a new value reuses the last input. Passing `null` does not clear it.
+Calling a fresh parser without any input throws `InvalidArgumentException`.
+
+## Validation and common mistakes
+
+| Input | Result or problem |
+| --- | --- |
+| `100N` | `RangeException`: latitude exceeds 90 degrees |
+| `181E` | `RangeException`: longitude exceeds 180 degrees |
+| `+75W` | `UnexpectedValueException`: sign conflicts with west |
+| `40N, 79N` | `UnexpectedValueException`: the second axis must differ |
+| `40,79` | Two coordinates, not the decimal number 40.79 |
+| Native integer `1000` | Returned unchanged; no geographic validation |
+
+Use a decimal point for fractions. Cardinal directions enable axis-specific range checks.
+Without an axis, successful parsing does not prove that a value is a valid latitude.
+Native numbers passed to `parseAsCoordinates()` become axis-free `Coordinate` objects without range validation.
+Application code remains responsible for required axes, destination coordinate order and business constraints.
+
 ## Exceptions
 
 Untrusted values in exception messages are formatted by ⚛️ Spatial Core’s `DiagnosticValueFormatter`:
@@ -173,32 +220,14 @@ try {
 }
 ```
 
-## Collected release roadmap
+## Compatibility policy
 
-The following table records the collected roadmap; release status is resolved from Packagist by the publication pipeline.
-
-> **Note**
-> A major release may increase the minimum supported PHP version. Other breaking changes are documented in the changelog.
-
-| Version | PHP compatibility           | Tested on       | Doctrine Lexer | Tested with Lexer         | Released     | Active Support   | Security fix     |
-|---------|-----------------------------|-----------------|----------------|---------------------------|--------------|------------------|------------------|
-| 3       | 8.1 - 8.2 - 8.3 - 8.4 - 8.5 | From 8.1 to 8.5 | ^2.1 - ^3.0    | 2.1 3.0 3.1-xdev 4.0-xdev | 04 May 2024  | 31 August 2026   | 31 December 2026 |
-| 4       | 8.3 - 8.4 - 8.5             | 8.3 - 8.4 - 8.5 | ^3.0.1         | 3.0 3.1-xdev 4.0-xdev     | August 2026  | 31 December 2026 | 31 December 2027 |
-| 5       | 8.4 - 8.5                   | 8.4 - 8.5       |                | 3.0 3.1-xdev 4.0-xdev     | January 2027 | 31 December 2027 | 31 December 2028 |
-| 6       | 8.5                         | 8.5             |                | 3.0 3.1-xdev 4.0-xdev.    | January 2028 | 31 December 2028 | 31 December 2029 |
-
-PHP versions marked as “tested”, along with every listed Doctrine Lexer version, are part of the continuous integration matrix.
-
-### Support Policy
-
-The non-breaking-change guarantee applies only to the `Lexer` and `Parser` classes. `AxisEnum` is provided by the ⚛️ Spatial Core dependency (`longitude-one/spatial-core`).
-All other classes are internal implementation details and may change or be removed in any release.
-
-Only the latest major version receives feature and bug fixes. Non-security issues will not be addressed during the security-fixes period.
-
-Previous major versions may receive security fixes only, according to the roadmap above.
+In 4.1.2, the backward-compatibility guarantee covers `Lexer` and `Parser` only.
+The typed results are usable, but `Coordinate` and `Point` are outside that guarantee.
+Version 5 explicitly includes their public constructors and accessors in its guarantee.
 
 ## Related documentation
 
-- [Library roadmap](../index.md)
-- [Spatial formats](../../concepts/formats.md)
+- [Choose a version and view support dates](../index.md)
+- [Upgrade to version 5](../v5/index.md#upgrading-from-version-4)
+- [Version 4.1.2 source](https://github.com/longitude-one/geo-parser/tree/4.1.2)

@@ -10,8 +10,8 @@
       { "path": "doctrine-spatial/index.md", "label": "Doctrine Integration", "description": "Integrate spatial types and operations with Doctrine." }
     ] },
     { "title": "Parsing, Encoding and Decoding", "entries": [
-      { "path": "wkt-parser/index.md", "label": "WKT Parser", "description": "Parse textual geometry representations." },
-      { "path": "wkb-parser/index.md", "label": "WKB Parser", "description": "Parse binary geometry representations." },
+      { "path": "wkt-parser/index.md", "label": "WKT Parser", "description": "Legacy WKT parsing; security fixes only in 2027. Prefer Spatial Decoder." },
+      { "path": "wkb-parser/index.md", "label": "WKB Parser", "description": "Legacy WKB parsing; security fixes only in 2027. Prefer Spatial Decoder." },
       { "path": "spatial-encoder/index.md", "label": "Spatial Encoder", "description": "Select spatial representation encoding strategies." },
       { "path": "spatial-decoder/index.md", "label": "Spatial Decoder", "description": "Decode spatial representations into geometry values." }
     ] },

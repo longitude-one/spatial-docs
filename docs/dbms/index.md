@@ -33,10 +33,10 @@ An unassessed feature is neither a support promise nor evidence of rejection.
 
 Integration records are pinned to **Doctrine Spatial 6.0.0**, a released version
 whose platform adapters were inspected. They do not claim that every 6.x release,
-older major, future 7.x integration or standalone parser behaves identically.
+older major, Doctrine Spatial 7.x or standalone parser behaves identically.
 [Doctrine Spatial 6.x](../doctrine-spatial/v6/index.md) owns library usage details.
 The [6.0.0 dependency manifest][dependencies] requires 🧩 `geo-parser` ^4.0.0,
-`wkt-parser` ^3.0.1 and `wkb-parser` ^3.0.1. It does **not** depend on
+🔤 `wkt-parser` ^3.0.1 and `wkb-parser` ^3.0.1. It does **not** depend on
 `spatial-types`; the PHP geometry and geography classes assessed here belong to
 Doctrine Spatial itself. Standalone library capabilities and future integrations
 are not evidence of support in this release.

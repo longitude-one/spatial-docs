@@ -10,6 +10,16 @@ Lexer and parser library for 2D, 3D, and 4D WKT/EWKT spatial object strings.
 > **Note**
 > This package is the continuation of the now abandoned [creof/wkt-parser](https://github.com/creof/wkt-parser) package.
 
+> **Legacy package**
+>
+> Use this package only when maintaining an existing application. It is not used
+> by Doctrine Spatial 7.x. For a new application, use [Spatial Decoder](../../spatial-decoder/v1/wkt-decoding.md),
+> which returns LongitudeOne spatial objects instead of parser result arrays.
+>
+> WKT Parser 3.x receives feature updates and non-security bug fixes until
+> December 31, 2026. From January 1, 2027, only security fixes are planned until
+> December 31, 2027.
+
 ## Installation
 
 ```bash
@@ -62,4 +72,5 @@ The `Lexer` and `Parser` will throw exceptions implementing interface `Longitude
 
 - [Migrate from WKT Parser to Spatial Decoder](https://github.com/longitude-one/wkt-parser/blob/main/MIGRATION.md)
 - [Library roadmap](../index.md)
+- [Decode WKT and EWKT with Spatial Decoder](../../spatial-decoder/v1/wkt-decoding.md)
 - [Spatial formats](../../concepts/formats.md)

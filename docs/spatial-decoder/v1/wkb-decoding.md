@@ -198,7 +198,7 @@ requires geometric validity.
   These surface layouts follow the encoder contract because the SQL/MM
   draft's editor's note 4-406 leaves their WKB productions unspecified.
 
-## Migration from wkb-parser
+## Migration from 🔢 wkb-parser
 
-See the [wkb-parser migration guide](https://github.com/longitude-one/wkb-parser/blob/main/MIGRATION.md)
+See the [🔢 wkb-parser migration guide](https://github.com/longitude-one/wkb-parser/blob/main/MIGRATION.md)
 for before-and-after examples, API changes and historical compatibility.

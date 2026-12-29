@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 875 595" role="img" aria-labelledby="title description">
   <title id="title">LongitudeOne Spatial library ecosystem</title>
-  <desc id="description">Doctrine Spatial integrates the geometry workflows with Doctrine ORM. The workflows use the geometry model in Spatial Types and shared primitives in Spatial Core. 🧩 Geo Parser, 🔤 WKT Parser and WKB Parser are grouped by their specialized inputs.</desc>
+  <desc id="description">Doctrine Spatial integrates the geometry workflows with Doctrine ORM. The workflows use the geometry model in Spatial Types and shared primitives in Spatial Core. 🧩 Geo Parser, 🔤 WKT Parser and 🔢 WKB Parser are grouped by their specialized inputs.</desc>
   <rect width="875" height="595" rx="14" fill="#F5F8FA"/>
   <g fill="#183D55" font-family="system-ui, sans-serif">
     <g font-size="17" font-weight="700">
@@ -32,7 +32,7 @@
       <text x="647.5" y="381">⚛ Spatial Core</text>
       <text x="157.5" y="521">🧩 Geo Parser</text>
       <text x="437.5" y="521">🔤 WKT Parser</text>
-      <text x="717.5" y="521">WKB Parser</text>
+      <text x="717.5" y="521">🔢 WKB Parser</text>
     </g>
     <g text-anchor="middle" font-size="15">
       <text x="437.5" y="124">Spatial data in Doctrine ORM</text>

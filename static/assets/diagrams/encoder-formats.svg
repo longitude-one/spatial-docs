@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="title description">
+  <title id="title">One point, two representations</title>
+  <desc id="description">A PHP point with X 1 and Y 2 becomes POINT (1 2) in WKT or coordinates [1,2] in GeoJSON. Encoding preserves coordinates.</desc>
+  <rect width="640" height="220" rx="12" fill="#F5F8FA"/>
+  <g font-family="sans-serif" fill="#183D55">
+    <text x="24" y="32" font-size="20">Same coordinates, different formats</text>
+    <rect x="24" y="76" width="180" height="82" rx="8" fill="none" stroke="#2784C2" stroke-width="2"/>
+    <text x="40" y="106" font-size="18">PHP Point</text>
+    <text x="40" y="136" font-size="18">X = 1, Y = 2</text>
+    <path d="M214 117 H270 V80 H318 M270 117 V160 H318" fill="none" stroke="#183D55" stroke-width="2"/>
+    <path d="m310 74 8 6-8 6 M310 154l8 6-8 6" fill="none" stroke="#183D55" stroke-width="2"/>
+    <text x="336" y="76" font-size="16">WKT</text>
+    <text x="336" y="102" font-size="20">POINT (1 2)</text>
+    <text x="336" y="156" font-size="16">GeoJSON Point</text>
+    <text x="336" y="182" font-size="20">coordinates: [1, 2]</text>
+  </g>
+</svg>

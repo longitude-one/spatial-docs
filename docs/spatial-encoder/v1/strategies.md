@@ -1,18 +1,21 @@
 ---
 title: Spatial Encoder serialization strategies
 description: Format capabilities, usage examples and limitations of the Spatial Encoder 1.x strategies.
+sidebar_position: 2
 ---
 
 Spatial Encoder encodes `spatial-types` objects into text or binary data.
 All strategies implement
 `StrategyInterface`
-and expose `encode(SpatialInterface $spatial): string`.
+and declare `encode(SpatialInterface $spatial): mixed`. Built-in strategies return strings; custom strategies may return another representation.
 `Encoder` delegates conversion to
 the selected strategy. Conversion does not perform any reprojection.
 
 ## Choosing a Strategy
 
-This table describes the capabilities of the repository's current implementation.
+This reference describes Spatial Encoder **1.0.0**. Start with the [first example](./index.md), then choose the format your consumer expects.
+
+For SQL Server, see the [dedicated guide](./sql-server.md). For constructor options, see [configuration](./configuration.md).
 
 | Class.                   | Output                          | SRID in output    | Dimensions written | Usage                                                            |
 | ------------------------ | ------------------------------- | ----------------- | ------------------ | ---------------------------------------------------------------- |
@@ -24,9 +27,12 @@ This table describes the capabilities of the repository's current implementation
 | `MySQLBinaryStrategy`    | Internal MySQL binary format    | Yes, as a prefix  | XY                 | Integrations expecting spatial values in MySQL's internal format |
 | `MariaDbEncoderStrategy` | Internal MariaDB binary format  | Yes, as a prefix  | XY                 | Raw MariaDB spatial columns (from Encoder `1.0.0-RC.2`)          |
 
+XY means two coordinates; XYZ adds height, XYM adds a measure, and XYZM contains both.
+EMPTY means a geometry with no positions, not SQL `NULL`.
+
 The binary and WKT/EWKT strategies support `Point`, `LineString`, `Polygon`,
 `MultiPoint`, `MultiLineString`, `MultiPolygon`, and geometry collections.
-WKB, EWKB, WKT, and EWKT also support `Triangle` and `PolyhedralSurface`. Classes in the Geometry
+WKB, EWKB, WKT, and EWKT also support `Triangle`, `PolyhedralSurface`, `CircularString` and `CompoundCurve`. Classes in the Geometry
 and Geography families use the same output type names; for example,
 `GeographyCollection` becomes `GEOMETRYCOLLECTION`.
 
@@ -38,7 +44,7 @@ below. The SRID is passed to the spatial object's constructor.
 ```php
 require 'vendor/autoload.php';
 
-use LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\Point;
+use LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\PointImmutable;
 use LongitudeOne\SpatialEncoder\Strategy\EwkbBinaryStrategy;
 use LongitudeOne\SpatialEncoder\Strategy\EwktTextStrategy;
 use LongitudeOne\SpatialEncoder\Strategy\MySQLBinaryStrategy;
@@ -46,7 +52,7 @@ use LongitudeOne\SpatialEncoder\Strategy\WkbBinaryStrategy;
 use LongitudeOne\SpatialEncoder\Strategy\WktTextStrategy;
 use LongitudeOne\SpatialEncoder\Encoder;
 
-$point = new Point(1, 2, 4326);
+$point = new PointImmutable(1, 2, 4326);
 $encoder = new Encoder(new WktTextStrategy());
 
 echo $encoder->encode($point);
@@ -66,8 +72,8 @@ coordinates. It preserves X Y order, followed by Z and M when present.
 It writes the `Z`, `M`, or `ZM` markers, including for empty values such as
 `POINT Z EMPTY`. Collections can be nested.
 
-All currently available concrete types are covered, including their empty
-variants. Polyhedral surfaces are available only in XYZ and XYZM.
+Supported types are the seven basic types, Triangle, PolyhedralSurface, CircularString and CompoundCurve, including EMPTY variants. Polyhedral surfaces are available only
+in XYZ and XYZM.
 The SRID is omitted, as required by WKT; output starting with `SRID=4326;`
 would be EWKT, which this strategy does not produce.
 
@@ -116,19 +122,19 @@ echo bin2hex($encoder->encode($point));
 // 0101000000000000000000f03f0000000000000040
 ```
 
-The output follows ISO WKB in little-endian byte order on every platform.
+The output uses ISO WKB dimension offsets. Little-endian is the default on every platform; [configuration](./configuration.md) also supports big-endian.
 It preserves X Y, followed by Z and M when present. Type identifiers use
 `+1000` for XYZ, `+2000` for XYM, and `+3000` for XYZM; these are ISO offsets,
 not EWKB flags. Base identifiers are 1–7 for the standard geometries,
 15 for `PolyhedralSurface`, and 17 for `Triangle`.
 
-All concrete Geometry/Geography classes are supported. Polyhedral surfaces
+The same type list as WKT is supported for Geometry and Geography objects. Polyhedral surfaces
 are available in XYZ and XYZM. Composite members carry their own WKB headers;
 polygon and triangle rings contain only point counts and coordinates.
 The SRID is omitted from both the outer geometry and its members.
 
 ```php
-$pointZ = new \LongitudeOne\SpatialTypes\Types\Dimension3z\Geometry\Point(1, 2, 3, 4326);
+$pointZ = new \LongitudeOne\SpatialTypes\Types\Dimension3z\Geometry\PointImmutable(1, 2, 3, 4326);
 echo bin2hex($encoder->encode($pointZ));
 // 01e9030000000000000000f03f00000000000000400000000000000840
 ```
@@ -159,10 +165,9 @@ echo bin2hex($encoder->encode($point));
 // 0101000020e6100000000000000000f03f0000000000000040
 ```
 
-All 68 concrete Geometry/Geography classes are supported in their available
-dimensions, including triangles and polyhedral surfaces. Empty points contain
+The same type list as WKT is supported in its available dimensions, including CircularString and CompoundCurve. Empty points contain
 one quiet NaN per ordinate; other empty geometries contain a zero count.
-All integers and coordinates are explicitly little-endian.
+All integers and coordinates use the configured byte order (little-endian by default).
 
 The SRID is written only in the outermost geometry, including when empty.
 Members of multi-geometries, collections, and polyhedral surfaces inherit it;
@@ -172,8 +177,7 @@ multi-geometry members; output now follows PostGIS's single outer SRID.
 
 For example, `POINT Z (1 2 3)` with SRID 4326 produces
 `01010000a0e6100000000000000000f03f00000000000000400000000000000840`.
-Curved geometries and TIN remain unsupported because the current dependency
-provides no concrete classes for them.
+CircularString and CompoundCurve are supported without linearization. Other curved types and TIN are unsupported.
 
 References: [GEOS EWKB flags and structure](https://libgeos.org/specifications/wkb/#extended-wkb),
 [PostGIS ST_AsEWKB documentation](https://postgis.net/docs/ST_AsEWKB.html).
@@ -236,8 +240,7 @@ The MySQL strategy declares little-endian byte order (`01`) and explicitly
 uses it for SRIDs, type identifiers, counts, and coordinates. Its output is
 independent of the machine's native byte order.
 
-Curved geometries and TIN have no concrete classes in the current dependency
-and are not implemented by WKB. Unsupported types throw an `UnsupportedSpatialTypeException`.
+WKB supports CircularString and CompoundCurve. Other curved types and TIN are not supported by this encoder. Unsupported types throw an `UnsupportedSpatialTypeException`.
 An unrecognized spatial interface may throw an
 `UnsupportedSpatialInterfaceException`.
 
@@ -269,18 +272,15 @@ reference using SRID or authority metadata: zero, unknown, and non-4326 identifi
 are not reasons for rejection and are not serialized as a coordinate-system
 extension. An absent reference uses the model's default SRID of zero.
 
-`UnsupportedSpatialTypeException` is now explicitly public, with its existing
+`UnsupportedSpatialTypeException` is public, with
 `\Exception` inheritance and constructor unchanged. It implements
 `ExceptionInterface` and reports a type unsupported by the selected strategy,
 including `Triangle` instead of silently encoding it as `Polygon`.
 `UnsupportedSpatialInterfaceException` remains internal and unchanged.
 
-The shared public `UnsupportedGeometryStructureException` extends
-`\InvalidArgumentException` and implements `ExceptionInterface`; subsequent
-geometry contributions use it for the approved incompatible structures. A
-non-empty LineString with only one position throws this exception. The concrete
-model accepts singleton lines, but prevents EMPTY member points and mismatched
-position dimensions at construction; fixtures do not bypass these invariants.
+The public `UnsupportedGeometryStructureException` extends
+`\InvalidArgumentException` and implements `ExceptionInterface`. A
+non-empty LineString with only one position throws this exception. This format check is not a general validation of every coordinate or mutable object.
 `JsonEncodingException` extends `\RuntimeException`, implements
 `ExceptionInterface`, and wraps an encoding failure with the original
 `\JsonException` as `previous`. No partial JSON is returned. The installed
@@ -295,7 +295,7 @@ not part of a canonical serialization contract.
 LineStrings retain every position in its supplied order, including Z:
 
 ```php
-$line = new \LongitudeOne\SpatialTypes\Types\Dimension3z\Geometry\LineString([[1, 2, 3], [4, 5, 6]]);
+$line = new \LongitudeOne\SpatialTypes\Types\Dimension3z\Geometry\LineStringImmutable([[1, 2, 3], [4, 5, 6]]);
 echo $encoder->encode($line);
 // {"type":"LineString","coordinates":[[1,2,3],[4,5,6]]}
 ```
@@ -312,7 +312,7 @@ MultiPoints preserve the number and order of their positions, including duplicat
 and Z. A singleton remains a MultiPoint rather than becoming a Point:
 
 ```php
-$multiPoint = new \LongitudeOne\SpatialTypes\Types\Dimension3z\Geometry\MultiPoint([[1, 2, 3], [4, 5, 6]]);
+$multiPoint = new \LongitudeOne\SpatialTypes\Types\Dimension3z\Geometry\MultiPointImmutable([[1, 2, 3], [4, 5, 6]]);
 echo $encoder->encode($multiPoint);
 // {"type":"MultiPoint","coordinates":[[1,2,3],[4,5,6]]}
 ```
@@ -324,16 +324,14 @@ under the same caller responsibilities described above.
 
 The approved MultiPoint contract rejects any EMPTY Point member with
 `UnsupportedGeometryStructureException`, including an aggregate made entirely
-of EMPTY members. No member is omitted or replaced. The required spatial-types
-`0.0.1-alpha.2` model supports constructing these aggregates, so the encoder rejects
-them through its public structural exception. An empty aggregate with no members
+of EMPTY members. No member is omitted or replaced. The encoder rejects these aggregates through its public structural exception. An empty aggregate with no members
 remains supported.
 
 MultiLineStrings preserve each supplied line, its position order and Z, and the
 order of the members. A single member remains wrapped as a MultiLineString:
 
 ```php
-$multiLine = new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\MultiLineString([
+$multiLine = new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\MultiLineStringImmutable([
     [[1, 2], [3, 4]],
     [[5, 6], [7, 8]],
 ]);
@@ -357,7 +355,7 @@ responsibilities, reference omission, and JSON failure contract apply.
 Polygons preserve exterior and interior ring order, all positions, and Z:
 
 ```php
-$polygon = new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\Polygon([
+$polygon = new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\PolygonImmutable([
     [[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]],
     [[1, 1], [1, 2], [2, 2], [2, 1], [1, 1]],
 ]);
@@ -379,9 +377,8 @@ zero-area rejection are the [approved LongitudeOne encoding policy](https://gith
 RFC 7946 section 3.1.6 requires winding but does not prescribe that algorithm or
 explicitly prescribe zero-area rejection.
 
-The installed model already enforces at least four positions, closure, and the
-absence of consecutive duplicate positions. It permits collinear and crossed
-rings. The encoder rejects a crossed ring if its signed area is zero, but does not
+Validate ring length, closure and coordinate completeness before encoding. Do not rely on construction alone, particularly with mutable objects. The model can represent
+collinear and crossed rings. The encoder rejects a crossed ring if its signed area is zero, but does not
 separately check simplicity, self-intersections, hole containment, or other topology.
 A nonzero signed area is not proof of topological validity; the caller remains
 responsible for that validation.
@@ -397,7 +394,7 @@ remains a MultiPolygon. Every member uses the same Polygon orientation checks
 above, with no second validation policy:
 
 ```php
-$multiPolygon = new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\MultiPolygon([
+$multiPolygon = new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\MultiPolygonImmutable([
     [[[0, 0], [2, 0], [0, 2], [0, 0]]],
     [[[3, 0], [5, 0], [3, 2], [3, 0]]],
 ]);
@@ -417,7 +414,7 @@ apply. Antimeridian-crossing members retain their supplied coordinates under the
 deliberate non-application of RFC 7946 section 3.1.9 described above, with the same
 possible long-way-around interpretation by consumers.
 
-GeometryCollection behavior is documented below; the earlier incremental availability note is superseded by that implementation.
+GeometryCollection behavior is documented below.
 
 References: [RFC 7946 geometry objects and positions](https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1),
 [MultiPoint positions](https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.3),
@@ -431,9 +428,9 @@ GeometryCollections recursively preserve each member's type, coordinates, order,
 and nesting. GeographyCollection uses the same GeoJSON `GeometryCollection` type:
 
 ```php
-$collection = new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\GeometryCollection(4326, [
-    new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\Point(1, 2, 4326),
-    new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\LineString([[3, 4], [5, 6]], 4326),
+$collection = new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\GeometryCollectionImmutable(4326, [
+    new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\PointImmutable(1, 2, 4326),
+    new \LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\LineStringImmutable([[3, 4], [5, 6]], 4326),
 ]);
 echo $encoder->encode($collection);
 // {"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":[1,2]},{"type":"LineString","coordinates":[[3,4],[5,6]]}]}
@@ -460,3 +457,16 @@ incompatible member structure throws `UnsupportedGeometryStructureException`.
 Failures propagate through every collection level: no member is omitted and no
 partial result is returned. JSON failures retain the shared `JsonEncodingException`
 contract and original exception.
+
+## Curves and validation
+
+WKT, EWKT, WKB and EWKB preserve CircularString control points and CompoundCurve component boundaries.
+They do not approximate curves with straight segments. WKB base codes are 8 and 9 respectively.
+EMPTY curves write a zero count after the binary header, including their dimension information.
+This is a LongitudeOne compatibility choice, differing from the header-only EMPTY productions in
+ISO/IEC CD 13249-3:201x(E), Committee Draft dated 2009-01-16, §5.1.58 r–y.
+See the [versioned curve examples](https://github.com/longitude-one/spatial-encoder/blob/1.0.0/docs/strategies.md#circular-strings-in-wkb-and-ewkb).
+
+Encoding does not validate topology or repair coordinates. Validate inputs before encoding and again after mutable edits.
+Malformed inputs can cause PHP errors or invalid output rather than a documented encoder exception.
+For example, a missing ordinate is not an EMPTY geometry. See [validation and errors](./validation.md).

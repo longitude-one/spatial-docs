@@ -17,10 +17,20 @@ Available checks depend on the type and spatial model: an unavailable check prod
 ## Install
 
 The library requires PHP 8.4 or later within PHP 8.
-Symfony Validator 5.4, 6, 7 and 8 are supported. Composer installs the required dependencies:
+Symfony Validator 5.4, 6, 7 and 8 are supported. The `1.0.0-RC` preview
+requires Spatial Core 1.x.
+
+If you are starting in an empty directory, create a Composer project first.
 
 ```sh
-composer require longitude-one/spatial-validator:^1@RC
+composer init --no-interaction --name=example/spatial-validation
+```
+
+From your Composer project, install the preview with the compatible Spatial Types release candidate.
+
+```sh
+composer config repositories.spatial-validator vcs https://github.com/longitude-one/spatial-validator
+composer require longitude-one/spatial-validator:1.0.0-RC longitude-one/spatial-types:1.0.0-RC.1
 ```
 
 ## Validate a spatial object

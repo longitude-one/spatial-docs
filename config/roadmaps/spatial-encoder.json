@@ -3,9 +3,9 @@
   "branches": [
     {
       "version": "1.x",
-      "status": "planned",
-      "plannedReleaseDate": "2027-01-01",
-      "releaseDate": null,
+      "status": "released",
+      "plannedReleaseDate": null,
+      "releaseDate": "2026-12-26",
       "activeSupportUntil": "2027-12-31",
       "securitySupportUntil": "2028-12-31",
       "php": "^8.4",

@@ -4,7 +4,7 @@ description: Planned evolution of LongitudeOne 🔤 WKT Parser across major rele
 ---
 
 🔤 WKT Parser 3.x receives feature updates and non-security bug fixes through December 31, 2026, inclusive.
-From January 1, 2027, only security fixes are planned, through December 31, 2027, inclusive.
+During 2027, 3.x receives security fixes only. Support for 2.x ended on December 31, 2025.
 
 > **Deprecated for new integrations**
 >

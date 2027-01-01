@@ -24,15 +24,13 @@ unsigned decimal integer from `0` to `PHP_INT_MAX`. Both strategies preserve
 coordinate values and order. The prefix supplies metadata and performs no
 coordinate transformation.
 
-## Install the example versions
+## Install Spatial Decoder
 
-The examples use Spatial Decoder `1.0.0-RC.0` with PHP 8.4 or later within PHP
-8.x. Spatial Decoder requires Spatial Types `^1.0.0-RC.1`. Requiring the tested
-Spatial Types prerelease explicitly lets Composer select it with the default
-stable minimum.
+Use PHP 8.4 or later within PHP 8.x. The example uses stable Spatial Decoder
+`1.0.0`. Composer installs the required Spatial Types dependency.
 
 ```bash
-composer require longitude-one/spatial-decoder:1.0.0-RC.0 longitude-one/spatial-types:1.0.0-RC.1
+composer require longitude-one/spatial-decoder:1.0.0
 ```
 
 ## Decode the same point in both formats

@@ -173,9 +173,8 @@ The replacement has stricter structural checks and its own supported-type limits
 Do not send EWKB to `WkbDecoderStrategy`, or assume every legacy curved type has a replacement in that strategy.
 Update exception handling and test representative application data before removing the old package.
 
-The [historical migration guide](https://github.com/longitude-one/wkb-parser/blob/main/MIGRATION.md)
-compares 3.0.1 with Spatial Decoder 1.0.0-RC.0. Its prerelease installation commands are historical;
-use the current Spatial Decoder documentation for installation.
+The [migration guide](https://github.com/longitude-one/wkb-parser/blob/main/MIGRATION.md)
+shows both APIs and includes installation instructions for stable Spatial Decoder 1.0.0.
 
 ## Implementation references
 
